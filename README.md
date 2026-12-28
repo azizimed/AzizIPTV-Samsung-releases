@@ -1,0 +1,88 @@
+# AzizIPTV pour TV Samsung
+
+Ce dépôt contient seulement l'app à installer, pas son code source.
+
+Lecteur IPTV (Xtream Codes) pour les TV Samsung de 2020 et plus récentes (Tizen 5.5 au moins). Développé pour l'UE65TU7100.
+
+> **Pré-version 0.2.14.** Essayée sur une vraie TV de 2021 (43AU7000, Tizen 6.0) : chaînes, guide, replay, films et séries. Pas encore essayée sur une UE65TU7100 (Tizen 5.5), où la 0.1.0 a fonctionné. Si les listes s'affichent mais pas la vidéo, voir [le réglage DNS](#les-listes-saffichent-mais-pas-la-vidéo).
+
+## Ce que fait l'app
+- **Accueil** : prochains matchs du Real Madrid et rediffusions, recherche (chaînes, films, séries, même avec une petite faute de frappe), reprises, chaînes favorites, chaînes regardées récemment.
+- **Direct** : favoris à ordonner, historique, copies HD / FHD / 4K sur une ligne, liste des chaînes par-dessus l'image, chaîne précédente, numéro tapé, autre flux trouvé tout seul si le premier ne répond pas, flux plus léger si l'image s'arrête souvent.
+- **Guide** : grille de plusieurs jours, replay des chaînes qui le proposent, rappels tant que l'app est ouverte.
+- **Films et séries** : tri, titres vus, versions, épisode suivant avec compte à rebours.
+- **Réglages** : français, anglais, arabe ; langues préférées, sous-titres, minuterie, « Toujours là ? », catégories masquées ou déplacées, contrôle parental (réglages protégés, catégories verrouillées, mode enfant, temps maximum par jour), plusieurs abonnements.
+
+L'app ne contient ni chaînes ni abonnement : il faut ses propres identifiants Xtream. Ils sont saisis sur la TV et y restent ; ils ne sont envoyés qu'au serveur indiqué.
+
+## Installer sur la TV
+
+Il faut un PC et la TV **sur le même réseau** (sans VPN ni réseau invité).
+
+### 1. Activer le mode développeur de la TV
+1. Touche Home, puis **Apps**.
+2. Taper `12345` avec la télécommande (ou le pavé numérique à l'écran, touche **123**).
+3. Mettre **Developer mode** sur **On**.
+4. Dans **Host PC IP**, saisir l'adresse IP du PC, puis **OK**.
+5. Redémarrer vraiment la TV : garder la touche marche/arrêt appuyée jusqu'au logo, ou la débrancher 30 secondes.
+
+### 2. Installer l'app
+1. Télécharger `AzizIPTV-0.2.14.wgt` dans les [versions publiées](../../releases/latest).
+2. Installer [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest) sur le PC (Windows, macOS ou Linux). C'est un outil libre, indépendant d'AzizIPTV et de Samsung.
+3. L'ouvrir et choisir la TV. Si elle n'apparaît pas : menu **⋯**, puis **Add TV by IP…**
+4. Onglet **Install**, puis **Install a file…** : choisir le fichier `.wgt`, puis **Install**.
+5. L'outil crée le certificat de signature. S'il demande un compte Samsung, la connexion se fait sur la page de Samsung.
+
+Une TV Samsung n'accepte que des apps signées pour elle, c'est pourquoi le paquet est fourni **non signé**. L'installation avec Apps2Samsung a fonctionné sur une UE65TU7100. Pour une mise à jour, refaire les mêmes étapes avec le nouveau fichier, **sans désinstaller l'ancienne version** : le compte, les favoris et les reprises sont gardés.
+
+### 3. Premier lancement
+Ouvrir AzizIPTV, puis saisir l'adresse du serveur, le nom d'utilisateur et le mot de passe.
+
+### En cas de problème
+| Message ou symptôme | Solution |
+|---|---|
+| TV introuvable | La TV est allumée, sur le même réseau, avec la bonne adresse dans **Host PC IP** |
+| « Could not read a valid TV DUID » | Vérifier **Host PC IP**, puis redémarrer vraiment la TV |
+| « Author certificate not match » | Désinstaller l'app de la TV, puis réinstaller (favoris et reprises sont effacés) |
+
+### Les listes s'affichent mais pas la vidéo
+Le DNS de la connexion ne trouve peut-être pas le serveur qui envoie la vidéo. Sur la TV (les noms des menus peuvent varier) :
+1. **Paramètres → Général → Réseau → État du réseau → Param. IP**.
+2. **Paramètre DNS → Saisir manuellement**, puis `8.8.8.8`.
+3. Éteindre vraiment la TV (débranchée 30 secondes), la rallumer et ouvrir une chaîne.
+
+Ce réglage a résolu le problème sur la TV d'essai. Pour revenir en arrière : **Obtenir automatiquement**. S'il ne suffit pas, lancer le test de lecture ci-dessous.
+
+## Télécommande
+| Touche | Action |
+|---|---|
+| OK | Ouvrir ; pause pendant un film ; dans le guide : regarder, revoir ou mettre un rappel |
+| OK maintenu sur une chaîne | Ajouter aux favoris ou retirer |
+| OK maintenu sur un film, une série, un épisode ou une catégorie | Options (vu, ordre, tri, masquer, verrouiller…) |
+| Haut / bas, CH+ / CH- pendant le direct | Changer de chaîne |
+| Gauche pendant le direct | Liste des chaînes, puis catégories |
+| Droite pendant le direct, bas pendant un film | Options : audio, sous-titres, image, minuterie, autres flux |
+| Rouge ou « chaîne précédente » pendant le direct | Revenir à la chaîne d'avant |
+| Chiffres pendant le direct | Aller à ce numéro |
+| Gauche / droite pendant un film | Reculer / avancer (par minute dans un replay) |
+| Retour | Revenir |
+
+## Tester la lecture
+1. Ouvrir une chaîne HD ou SD (droite pour entrer dans la liste, puis OK).
+2. Appuyer sur **Droite**, puis choisir **Tester la lecture**.
+3. Attendre « Terminé » (2 à 3 minutes au plus) en regardant si une image apparaît à droite de l'écran.
+4. Envoyer une photo de l'écran. Il ne montre ni identifiants ni adresse de serveur.
+
+Le premier essai lit une vidéo de démonstration publique d'Apple ; les autres utilisent la chaîne choisie.
+
+## Ce qu'il serait utile de signaler
+- Les chaînes et les films se lancent-ils ? Avec du son ?
+- Le zapping et le défilement sont-ils rapides ?
+- Que montre **Détails du flux** (droite pendant une chaîne) ?
+
+Ne jamais publier ses identifiants ni l'adresse de son serveur, y compris sur une capture d'écran.
+
+## Limites connues
+- Pas de pause du direct, d'enregistrement, de multi-écran ni de listes M3U.
+- L'écran « Tester la lecture » n'existe qu'en français.
+- Le son DTS n'est pas lu par les TV Samsung de 2020.
