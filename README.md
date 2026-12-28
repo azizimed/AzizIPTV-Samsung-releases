@@ -1,6 +1,6 @@
 # AzizIPTV pour TV Samsung
 
-Ce dépôt contient seulement l'app à installer, pas son code source.
+Ce dépôt contient l'app à installer et l'outil des favoris, pas le code source de l'app.
 
 Lecteur IPTV (Xtream Codes) pour les TV Samsung de 2020 et plus récentes (Tizen 5.5 au moins). Développé pour l'UE65TU7100.
 
@@ -37,6 +37,21 @@ Une TV Samsung n'accepte que des apps signées pour elle, c'est pourquoi le paqu
 
 ### 3. Premier lancement
 Ouvrir AzizIPTV, puis saisir l'adresse du serveur, le nom d'utilisateur et le mot de passe.
+
+### Exporter ou importer les favoris depuis le PC
+Facultatif : pour garder une copie des favoris, ou reprendre ceux d'une autre TV ou des apps AzizIPTV Android et PC. Comme pour l'installation, la TV est en mode développeur, sur le même réseau, avec l'adresse du PC dans **Host PC IP**. Il faut AzizIPTV 0.2.12 ou plus.
+
+1. Ouvrir AzizIPTV sur la TV et attendre 15 secondes.
+2. Sur le PC, télécharger l'outil dans les [versions publiées](../../releases/latest), puis l'ouvrir :
+   - **Windows** : `Favoris-AzizIPTV.cmd`, double-clic. Rien à installer. Si Windows affiche un avertissement : **Informations complémentaires**, puis **Exécuter quand même**.
+   - **Linux, macOS** : `node favoris.mjs`, avec [Node.js](https://nodejs.org) 18 ou plus.
+3. Taper **1** pour exporter ou **2** pour importer, puis Entrée. L'outil cherche la TV tout seul ; s'il ne la trouve pas, saisir son adresse IP.
+   - **Exporter** crée `AzizIPTV-favorites.json` (sur le Bureau avec Windows).
+   - **Importer** demande ce fichier, puis indique combien de favoris ont été ajoutés, étaient déjà présents ou sont introuvables.
+
+Le fichier ne contient ni adresse de serveur ni identifiant. L'import ajoute les favoris manquants et n'en retire aucun ; chez un autre fournisseur, les chaînes sont retrouvées par leur nom, et certaines peuvent manquer. Les titres des catégories verrouillées ne sont pas exportés.
+
+> La version Windows n'a pas encore été essayée sur un vrai PC Windows. En cas de problème, envoyer une photo de la fenêtre.
 
 ### En cas de problème
 | Message ou symptôme | Solution |
