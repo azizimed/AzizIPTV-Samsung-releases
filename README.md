@@ -4,7 +4,7 @@ Ce dépôt contient l'app à installer et l'outil des favoris, pas le code sourc
 
 Lecteur IPTV (Xtream Codes) pour les TV Samsung de 2020 et plus récentes (Tizen 5.5 au moins). Développé pour l'UE65TU7100.
 
-> **Pré-version 0.2.15.** Essayée sur une vraie TV de 2021 (43AU7000, Tizen 6.0) : chaînes, guide, replay, films et séries. Pas encore essayée sur une UE65TU7100 (Tizen 5.5), où la 0.1.0 a fonctionné. Si les listes s'affichent mais pas la vidéo, voir [le réglage DNS](#les-listes-saffichent-mais-pas-la-vidéo).
+> **Pré-version 0.2.17.** Essayée sur une vraie TV de 2021 (43AU7000, Tizen 6.0) : chaînes, guide, replay, films et séries. Pas encore essayée sur une UE65TU7100 (Tizen 5.5), où la 0.1.0 a fonctionné. Si les listes s'affichent mais pas la vidéo, voir [le réglage DNS](#les-listes-saffichent-mais-pas-la-vidéo).
 
 ## Ce que fait l'app
 - **Accueil** : recherche (chaînes, films, séries, même avec une petite faute de frappe), prochains matchs du Real Madrid et rediffusions, chaînes favorites, chaînes regardées récemment, documentaires (arabe, français, anglais), combats UFC et Glory, reprises, Ma liste, titres proches de ceux déjà regardés.
@@ -27,7 +27,7 @@ Il faut un PC et la TV **sur le même réseau** (sans VPN ni réseau invité).
 5. Redémarrer vraiment la TV : garder la touche marche/arrêt appuyée jusqu'au logo, ou la débrancher 30 secondes.
 
 ### 2. Installer l'app
-1. Télécharger `AzizIPTV-0.2.15.wgt` dans les [versions publiées](../../releases/latest).
+1. Télécharger `AzizIPTV-0.2.17.wgt` dans les [versions publiées](../../releases/latest).
 2. Installer [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest) sur le PC (Windows, macOS ou Linux). C'est un outil libre, indépendant d'AzizIPTV et de Samsung.
 3. L'ouvrir et choisir la TV. Si elle n'apparaît pas : menu **⋯**, puis **Add TV by IP…**
 4. Onglet **Install**, puis **Install a file…** : choisir le fichier `.wgt`, puis **Install**.
