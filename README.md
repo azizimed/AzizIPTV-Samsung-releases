@@ -4,10 +4,11 @@ Ce dépôt contient l'app à installer et l'outil des favoris, pas le code sourc
 
 Lecteur IPTV (Xtream Codes) pour les TV Samsung de 2020 et plus récentes (Tizen 5.5 au moins). Développé pour l'UE65TU7100.
 
-> **Pré-version 0.2.17.** Essayée sur une vraie TV de 2021 (43AU7000, Tizen 6.0) : chaînes, guide, replay, films et séries. Pas encore essayée sur une UE65TU7100 (Tizen 5.5), où la 0.1.0 a fonctionné. Si les listes s'affichent mais pas la vidéo, voir [le réglage DNS](#les-listes-saffichent-mais-pas-la-vidéo).
+> **Pré-version 0.2.18.** Essayée sur une vraie TV de 2021 (43AU7000, Tizen 6.0) : chaînes, guide, replay, films et séries. Pas encore essayée sur une UE65TU7100 (Tizen 5.5), où la 0.1.0 a fonctionné. Si les listes s'affichent mais pas la vidéo, voir [le réglage DNS](#les-listes-saffichent-mais-pas-la-vidéo).
 
 ## Ce que fait l'app
 - **Accueil** : recherche (chaînes, films, séries, même avec une petite faute de frappe), prochains matchs du Real Madrid et rediffusions, chaînes favorites, chaînes regardées récemment, documentaires (arabe, français, anglais), combats UFC et Glory, reprises, Ma liste, titres proches de ceux déjà regardés.
+- **Direct, Guide, Films et Séries** : une case de recherche en haut de l'onglet, qui cherche dans toutes ses catégories.
 - **Direct** : favoris à ordonner, historique, copies HD / FHD / 4K sur une ligne, liste des chaînes par-dessus l'image, chaîne précédente, numéro tapé, autre flux trouvé tout seul si le premier ne répond pas, flux plus léger si l'image s'arrête souvent.
 - **Guide** : grille de plusieurs jours, replay des chaînes qui le proposent, rappels tant que l'app est ouverte.
 - **Films et séries** : tri, titres vus, versions, épisode suivant avec compte à rebours.
@@ -27,7 +28,7 @@ Il faut un PC et la TV **sur le même réseau** (sans VPN ni réseau invité).
 5. Redémarrer vraiment la TV : garder la touche marche/arrêt appuyée jusqu'au logo, ou la débrancher 30 secondes.
 
 ### 2. Installer l'app
-1. Télécharger `AzizIPTV-0.2.17.wgt` dans les [versions publiées](../../releases/latest).
+1. Télécharger `AzizIPTV-0.2.18.wgt` dans les [versions publiées](../../releases/latest).
 2. Installer [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest) sur le PC (Windows, macOS ou Linux). C'est un outil libre, indépendant d'AzizIPTV et de Samsung.
 3. L'ouvrir et choisir la TV. Si elle n'apparaît pas : menu **⋯**, puis **Add TV by IP…**
 4. Onglet **Install**, puis **Install a file…** : choisir le fichier `.wgt`, puis **Install**.
@@ -58,6 +59,7 @@ Le fichier ne contient ni adresse de serveur ni identifiant. L'import ajoute les
 |---|---|
 | TV introuvable | La TV est allumée, sur le même réseau, avec la bonne adresse dans **Host PC IP** |
 | « Could not read a valid TV DUID » | Vérifier **Host PC IP**, puis redémarrer vraiment la TV |
+| « Invalid signature » depuis le 1er janvier 2027 | Une autorité de certification de Tizen a expiré ce jour-là. **Ne pas désinstaller l'app** : elle continue de marcher. Mettre Apps2Samsung à jour, ou signer avec un certificat Samsung ; si l'app était installée avec un autre certificat, il faudra alors la désinstaller (favoris et reprises effacés, à exporter avant) |
 | « Author certificate not match » | Désinstaller l'app de la TV, puis réinstaller (favoris et reprises sont effacés) |
 
 ### Les listes s'affichent mais pas la vidéo
@@ -80,7 +82,8 @@ Ce réglage a résolu le problème sur la TV d'essai. Pour revenir en arrière :
 | Rouge ou « chaîne précédente » pendant le direct | Revenir à la chaîne d'avant |
 | Chiffres pendant le direct | Aller à ce numéro |
 | Gauche / droite pendant un film | Reculer / avancer (par minute dans un replay) |
-| Retour | Revenir |
+| Bas, depuis les onglets Direct, Guide, Films ou Séries | Case de recherche (OK ouvre le clavier) ; OK va droit au contenu |
+| Retour | Revenir ; pendant une recherche : à la case, puis à la catégorie |
 
 ## Tester la lecture
 1. Ouvrir une chaîne HD ou SD (droite pour entrer dans la liste, puis OK).
