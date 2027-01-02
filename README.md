@@ -1,6 +1,6 @@
 # AzizIPTV pour TV Samsung
 
-Ce dépôt contient l'app à installer et l'outil des favoris, pas le code source de l'app.
+Ce dépôt contient l'app à installer, l'outil des favoris et celui du certificat, pas le code source de l'app.
 
 Lecteur IPTV (Xtream Codes) pour les TV Samsung de 2020 et plus récentes (Tizen 5.5 au moins). Développé pour l'UE65TU7100.
 
@@ -59,8 +59,21 @@ Le fichier ne contient ni adresse de serveur ni identifiant. L'import ajoute les
 |---|---|
 | TV introuvable | La TV est allumée, sur le même réseau, avec la bonne adresse dans **Host PC IP** |
 | « Could not read a valid TV DUID » | Vérifier **Host PC IP**, puis redémarrer vraiment la TV |
-| « Invalid signature » depuis le 1er janvier 2027 | Une autorité de certification de Tizen a expiré ce jour-là. **Ne pas désinstaller l'app** : elle continue de marcher. Mettre Apps2Samsung à jour, ou signer avec un certificat Samsung ; si l'app était installée avec un autre certificat, il faudra alors la désinstaller (favoris et reprises effacés, à exporter avant) |
+| « Invalid signature » depuis le 1er janvier 2027 | Une autorité de certification de Tizen a expiré ce jour-là. **Ne pas désinstaller l'app** : elle continue de marcher. Sur Windows, [réparer le certificat](#réparer-le-certificat-tizen-windows), puis réinstaller par-dessus. Sinon, mettre Apps2Samsung à jour, ou signer avec un certificat Samsung ; si l'app était installée avec un autre certificat, il faudra alors la désinstaller (favoris et reprises effacés, à exporter avant) |
 | « Author certificate not match » | Désinstaller l'app de la TV, puis réinstaller (favoris et reprises sont effacés) |
+
+### Réparer le certificat Tizen (Windows)
+Pour le message « Invalid signature » apparu le 1er janvier 2027. L'outil remplace l'autorité expirée dans le certificat créé par Apps2Samsung, sans changer la clé : la mise à jour s'installe donc par-dessus l'app, et le compte et les favoris sont gardés. Il n'envoie rien sur Internet et ne fait rien sur la TV.
+
+1. Utiliser le PC et la session Windows qui ont servi à installer l'app. Fermer Apps2Samsung.
+2. Télécharger `Certificat-Tizen-AzizIPTV.cmd` dans les [versions publiées](../../releases/latest), puis double-cliquer dessus. Si Windows affiche un avertissement : **Informations complémentaires**, puis **Exécuter quand même**.
+3. Attendre la ligne verte « réparé », puis installer le fichier `.wgt` avec Apps2Samsung, **sans désinstaller l'app**.
+
+- « certificat Samsung ou autre, pas concerné » ou « déjà réparé » : rien à faire, passer à l'installation.
+- « rien changé », en jaune : s'arrêter et envoyer une photo de la fenêtre.
+- Pour revenir en arrière : relancer l'outil et taper **R**. L'ancien fichier est gardé à côté du nouveau.
+
+> Un certificat réparé de la même façon a été accepté par une TV de 2021 (Tizen 6.0). L'outil n'a pas encore été essayé sur un vrai PC Windows, ni avec une TV sous Tizen 5.5.
 
 ### Les listes s'affichent mais pas la vidéo
 Le DNS de la connexion ne trouve peut-être pas le serveur qui envoie la vidéo. Sur la TV (les noms des menus peuvent varier) :
